@@ -1,0 +1,187 @@
+.credit-card-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  max-width: 447px;
+  height: 480px; /* Sized to contain both overlapping cards in desktop layout */
+}
+
+/* Card face base styles */
+.card-face {
+  width: 100%;
+  max-width: 447px;
+  aspect-ratio: 447 / 245;
+  border-radius: 10px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: absolute;
+  box-shadow: var(--shadow-card);
+  color: var(--color-white);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Front Card Placement & Content */
+.card-front {
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.card-front-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1.8rem;
+}
+
+.card-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-circle-large {
+  width: 47px;
+  height: 47px;
+  background-color: var(--color-white);
+  border-radius: 50%;
+  display: block;
+}
+
+.logo-circle-small {
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--color-white);
+  border-radius: 50%;
+  display: block;
+}
+
+.card-number {
+  font-size: 1.75rem;
+  letter-spacing: 0.2rem;
+  margin-top: auto;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  word-spacing: 0.1rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.card-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+}
+
+.card-holder-name {
+  display: inline-block;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Back Card Placement & Content */
+.card-back {
+  bottom: 0;
+  right: -94px; /* Shifted to the right as per Figma design */
+  z-index: 1;
+}
+
+.card-back-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.card-cvc {
+  position: absolute;
+  top: 48.5%; /* Positioned vertically inside signature strip */
+  right: 12.5%; /* Positioned horizontally on the right side of strip */
+  font-size: 0.9rem;
+  letter-spacing: 0.15rem;
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .credit-card-container {
+    height: 300px;
+    max-width: 343px;
+    margin: 0 auto;
+  }
+
+  .card-face {
+    max-width: 286px;
+  }
+
+  .card-front {
+    top: 100px;
+    left: 0;
+    z-index: 2;
+  }
+
+  .card-back {
+    top: 15px;
+    right: 0;
+    bottom: auto;
+    z-index: 1;
+  }
+
+  .logo-circle-large {
+    width: 30px;
+    height: 30px;
+  }
+
+  .logo-circle-small {
+    width: 13px;
+    height: 13px;
+  }
+
+  .card-number {
+    font-size: 1.15rem;
+    letter-spacing: 0.12rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-bottom-row {
+    font-size: 0.65rem;
+    letter-spacing: 0.08rem;
+  }
+
+  .card-front-content {
+    padding: 1rem 1.2rem;
+  }
+
+  .card-cvc {
+    font-size: 0.7rem;
+    letter-spacing: 0.1rem;
+    right: 12%;
+  }
+}
+
+@media (max-width: 360px) {
+  .credit-card-container {
+    max-width: 290px;
+    height: 270px;
+  }
+  
+  .card-face {
+    max-width: 250px;
+  }
+  
+  .card-front {
+    top: 90px;
+  }
+  
+  .card-number {
+    font-size: 1rem;
+  }
+}

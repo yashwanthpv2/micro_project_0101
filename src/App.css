@@ -1,0 +1,123 @@
+.app-container {
+  display: grid;
+  grid-template-columns: 483px 1fr;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--color-white);
+  overflow-x: hidden;
+}
+
+/* Sidebar Section (Left side on desktop) */
+.sidebar-section {
+  position: relative;
+  height: 100vh;
+  background-image: url('./assets/bg-sidebar.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Cards Wrapper positioning */
+.cards-wrapper {
+  position: absolute;
+  right: -120px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 541px; /* accounts for card width (447) + back shift offset (94) */
+}
+
+/* Form Section (Right side on desktop) */
+.form-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 4rem 2rem 12rem; /* ample left padding to offset overlapping cards */
+  background-color: var(--color-white);
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Media Queries for responsive layouts */
+@media (max-width: 1200px) {
+  .app-container {
+    grid-template-columns: 380px 1fr;
+  }
+  .cards-wrapper {
+    right: -150px;
+    transform: translateY(-50%) scale(0.85);
+  }
+  .form-section {
+    padding-left: 8rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .app-container {
+    grid-template-columns: 320px 1fr;
+  }
+  .cards-wrapper {
+    right: -190px;
+    transform: translateY(-50%) scale(0.75);
+  }
+  .form-section {
+    padding-left: 6rem;
+  }
+}
+
+/* Tablet / Mobile Layout stacked vertically */
+@media (max-width: 900px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 240px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar-section {
+    height: 240px;
+    width: 100%;
+    /* Rotate or crop sidebar image to fit landscape header */
+    background-position: center;
+  }
+
+  .cards-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 343px; /* Match mobile credit card container size */
+  }
+
+  .form-section {
+    padding: 6.5rem 1.5rem 3rem 1.5rem; /* Extra top padding for mobile card overlap */
+    align-items: flex-start;
+  }
+  
+  .form-wrapper {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    grid-template-rows: 240px 1fr;
+  }
+  
+  .sidebar-section {
+    height: 240px;
+  }
+  
+  .cards-wrapper {
+    max-width: 290px;
+  }
+  
+  .form-section {
+    padding-top: 5.5rem;
+  }
+}
